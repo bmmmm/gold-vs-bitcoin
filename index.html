@@ -558,7 +558,8 @@
   // Bitcoin: kinks at every halving (issuance is linear within an epoch).
   const btcLeft0 = CAP_SAT - minedSatAt(yrMs(2026));
   const btcPoints = [[2026, btcLeft0 / 1e8]];
-  for (let e = nextEpoch; e <= halvingCount(); e++) {
+  // From the 2026 point, not from today: a passed halving stays a kink in the line.
+  for (let e = Math.floor(heightAt(yrMs(2026)) / BTC.epochBlocks) + 1; e <= halvingCount(); e++) {
     const t = timeAtHeight(e * BTC.epochBlocks);
     btcPoints.push([msToYear(t), (CAP_SAT - Number(supplySatAt(e * BTC.epochBlocks))) / 1e8]);
   }
